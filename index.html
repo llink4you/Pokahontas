@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pokahontas</title>
+
+  <!-- Журнальный шрифт и базовая гарнитура -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet"/>
+
+  <style>
+    /* Сброс */
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    html, body { width:100%; height:100%; overflow:hidden; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: url('hero.JPG') center/cover no-repeat;
+      position: relative;
+      color: #fff;
+    }
+    /* Тёмный оверлей */
+    body::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 0;
+    }
+
+    /* particles.js контейнер */
+    #particles-js {
+      position: absolute; inset: 0;
+      z-index: 0;
+    }
+
+    /* Контейнер, опущенный ещё ниже */
+    .container {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column;
+      align-items: center; text-align: center;
+      height: 100vh;
+      padding-top: 60vh;  /* смещено ниже */
+      padding-left: 20px; padding-right: 20px;
+    }
+
+    /* Анимации */
+    @keyframes fadeInDown {
+      from { opacity:0; transform: translateY(-20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%   { box-shadow:0 0 0 0   rgba(255,255,255,0.5); }
+      70%  { box-shadow:0 0 0 10px rgba(255,255,255,0); }
+      100% { box-shadow:0 0 0 0   rgba(255,255,255,0); }
+    }
+
+    /* Заголовок */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem; font-weight: 700;
+      margin-bottom: 1rem;
+      animation: fadeInDown 1s ease-out both;
+    }
+
+    /* Кнопка Поддержать */
+    .btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(255,255,255,0.1);
+      border: 2px solid #fff; color: #fff;
+      padding: .8rem 2rem; border-radius: 50px;
+      font-weight: 600; text-decoration: none;
+      transition: all .3s ease;
+      animation: fadeInUp 1s ease-out .5s both;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      background: rgba(255,255,255,0.2);
+      box-shadow: 0 0 15px rgba(255,255,255,0.6);
+    }
+
+    /* Соцсети: Instagram и Telegram */
+    .socials {
+      display: flex; gap: 20px; margin-top: 2rem;
+      animation: fadeInUp 1s ease-out .8s both;
+    }
+    .social-icon {
+      width: 54px; height: 54px;
+      display: flex; justify-content: center; align-items: center;
+      background: rgba(255,255,255,0.2); border-radius: 50%;
+      color: #fff; font-size: 1.2rem;
+      transition: all .3s ease;
+      animation: pulse 3s infinite;
+    }
+    .social-icon:hover {
+      transform: scale(1.2);
+      background: rgba(255,255,255,0.3);
+    }
+
+    /* Узкий подвал */
+    .footer {
+      position: absolute; bottom: 0; width: 100%;
+      background: rgba(0,0,0,0.6);
+      padding: 10px 0; text-align: center;
+      font-size: .9rem; z-index: 1;
+    }
+    .footer a {
+      color: #fff; text-decoration: none; font-weight: 600;
+      margin-left: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Частицы -->
+  <div id="particles-js"></div>
+
+  <!-- Основной контент -->
+  <div class="container">
+    <h1>Pokahontas</h1>
+    <a href="https://www.tinkoff.ru/rm/r_jPZXJUujIW.QlVYfMypxm/LWHjQ90751" class="btn">
+      <i class="bi bi-gift"></i> Поддержать
+    </a>
+    <div class="socials">
+      <a class="social-icon" href="https://www.instagram.com/pokahont.as?igsh=MWR1bnE5eWRreWQxNA%3D%3D&utm_source=qr"><i class="bi bi-instagram"></i></a>
+      <a class="social-icon" href="https://t.me/pokahontaskar"><i class="bi bi-telegram"></i></a>
+    </div>
+  </div>
+
+  <!-- Подвал -->
+  <div class="footer">
+    По вопросам сотрудничества —
+    <a href="https://t.me/pokahontaskar"><i class="bi bi-telegram"></i></a>
+  </div>
+
+  <!-- particles.js из CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number:      { value: 60, density: { enable: true, value_area: 700 } },
+        color:       { value: "#ffffff" },
+        shape:       { type: "circle" },
+        opacity:     { value: 0.4 },
+        size:        { value: 3, random: true },
+        move:        { enable: true, speed: 1 }
+      },
+      interactivity: {
+        events: { onhover: { enable: true, mode: "repulse" } }
+      },
+      retina_detect: true
+    });
+  </script>
+
+</body>
+</html>
